@@ -113,8 +113,9 @@ function initials(name) {
 
 function resumeUrl(resumePath) {
   if (!resumePath) return null
-  // Always point to the backend origin regardless of proxy config
-  return `http://localhost:5001/${resumePath}`
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001/api'
+  const base = apiUrl.replace(/\/api\/?$/, '')
+  return `${base}/${resumePath}`
 }
 
 function stepState(application, step) {
